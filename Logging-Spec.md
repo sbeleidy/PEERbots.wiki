@@ -1,5 +1,5 @@
 # Logging Spec
-
+All logs will contain the following attributes:
 ## switchVoice
 This event occurs when the user changes the voice of the face from the control.
 ```json
