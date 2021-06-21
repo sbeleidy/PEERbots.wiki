@@ -13,22 +13,120 @@ Example :
         "time": "07:51:03 EST"
 }
 ```
-
-## switchVoice
-This event occurs when the user changes the voice of the face from the control.
+# Log Types
+## createButton
+This event occurs when the user creates a new button in an existing palette.
 ```json
 {
-	"logType": "switchVoice",
-	"previousValue": "The previous voice selected.",
-	"newValue": "The new voice the user switched to."
+	"logType": "createButton",
+	"palette": "The title of the palette the button was created in."
 }
 ```
 Example : 
 ```json
 {
-	"logType": "switchVoice",
-	"previousValue": "Alex",
-	"newValue": "Lekha"
+	"logType": "createButton",
+	"palette": "OldMacDonald-Yoga-PEERbot Palette"
+}
+```
+## createPalette
+This event occurs when the user creates a new palette.
+```json
+{
+	"logType": "createPalette",
+	"palette": "The title of the new palette."
+}
+```
+Example : 
+```json
+{
+	"logType": "createPalette",
+	"palette": "Palette 6"
+}
+```
+
+## modifyButtonContent
+This event occurs when the user modifies any attribute of a button in an existing palette.
+```json
+{
+    	"logType": "modifyButtonContent",
+        "palette" : "Name of the palette the button is in.",
+    	"previousValue": "The previous content of the modified button.",
+    	"newValue": "The updated content of the modified button.",
+    	"attributeChanged": "The attribute of the button which was changed."
+}
+```
+Example:
+```json
+{
+	"logType": "modifyButtonContent",
+        "palette" : "Funny Robot Jokes",
+	"previousValue": "Communication",
+	"newValue": "Emotional",
+	"attributeChanged": "Goal"
+}
+```
+## modifyPaletteTitle
+This event occurs when the user modifies the title of an existing palette.
+```json
+{
+    	"logType": "modifyPaletteTitle",
+    	"previousValue": "The previous name of the palette.",
+    	"newValue": "The updated title of the palette.",
+    	"attributeChanged": "Title"
+}
+```
+Example:
+```json
+{
+	"logType": "modifyPaletteTitle",
+	"previousValue": "Funny Robot Jokes",
+	"newValue": "Happy Robot Jokes",
+	"attributeChanged": "Title"
+}
+```
+## selectButton
+This event occurs when the user selects a button from a palette.
+```json
+{
+	"logType": "selectButton",
+        "palette": "The name of the current palette",
+	"title": "Name of the button.",
+	"color": "The background color of the robot face.",
+	"emotion": "Emotion displayed by the robot face.",
+	"speech": "The text that is converted to audio as output.",
+	"goal": "The main goal of the communication.",
+	"subgoal": "The sub-goal of the communication.",
+	"proficiency": "The proficiency type of communication."
+}
+```
+Example : 
+```json
+{
+	"logType": "selectButton",
+        "palette": "OldMacDonald-Yoga-PEERbot Palette",
+	"title": "Good morning everyone",
+	"color": "Light Blue",
+	"emotion": "Happy",
+	"speech": "Good morning everyone",
+	"goal": "Communication",
+	"subgoal": "Greetings",
+	"proficiency": "Exposure"
+}
+```
+## selectQuickTTS
+This event occurs when the user uses the quick speech method.
+```json
+{
+	"logType": "selectQuickTTS",
+	"speech": "The text that is sent to the face to be converted to audio as output."
+}
+```
+Example : 
+```json
+{
+	"logType": "selectQuickTTS",
+	"speech": "Good morning everyone!"
 }
 ```
 ## switchPalette
@@ -48,24 +146,20 @@ Example :
 	"newValue": "Colors"
 }
 ```
-## modifyButtonContent
-This event occurs when the user modifies any attribute of a button in an existing palette.
+## switchVoice
+This event occurs when the user changes the voice of the face from the control.
 ```json
 {
-    	"logType": "modifyButtonContent",
-        "paletteTitle" : "Name of the palette the button is in.",
-    	"previousValue": "The previous content of the modified button.",
-    	"newValue": "The updated content of the modified button.",
-    	"attributeChanged": "The attribute of the button which was changed."
+	"logType": "switchVoice",
+	"previousValue": "The previous voice selected.",
+	"newValue": "The new voice the user switched to."
 }
 ```
-Example:
+Example : 
 ```json
 {
-	"logType": "modifyButtonContent",
-        "paletteTitle" : "Funny Robot Jokes",
-	"previousValue": "Communication",
-	"newValue": "Emotional",
-	"attributeChanged": "Goal"
+	"logType": "switchVoice",
+	"previousValue": "Alex",
+	"newValue": "Lekha"
 }
 ```
