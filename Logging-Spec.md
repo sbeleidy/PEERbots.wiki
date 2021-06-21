@@ -13,7 +13,6 @@ Example :
         "time": "07:51:03 EST"
 }
 ```
-# Log Types
 ## createButton
 This event occurs when the user creates a new button in an existing palette.
 ```json
