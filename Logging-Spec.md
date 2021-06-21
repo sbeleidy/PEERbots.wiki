@@ -74,7 +74,7 @@ Example :
 }
 ```
 ## deletePalette
-This event occurs when the user creates a new palette.
+This event occurs when the user deletes a palette.
 ```json
 {
 	"logType": "deletePalette",
@@ -88,11 +88,11 @@ Example :
 	"palette": "Colors"
 }
 ```
-## modifyButtonContent
+## modifyButton
 This event occurs when the user modifies any attribute of a button in an existing palette.
 ```json
 {
-    	"logType": "modifyButtonContent",
+    	"logType": "modifyButton",
         "palette" : "Name of the palette the button is in.",
     	"previousValue": "The previous content of the modified button.",
     	"newValue": "The updated content of the modified button.",
@@ -102,7 +102,7 @@ This event occurs when the user modifies any attribute of a button in an existin
 Example:
 ```json
 {
-	"logType": "modifyButtonContent",
+	"logType": "modifyButton",
         "palette" : "Funny Robot Jokes",
 	"previousValue": "Communication",
 	"newValue": "Emotional",
