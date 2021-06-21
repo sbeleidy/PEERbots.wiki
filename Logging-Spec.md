@@ -44,7 +44,50 @@ Example :
 	"palette": "Palette 6"
 }
 ```
-
+## deleteButton
+This event occurs when the user deletes a button from a palette.
+```json
+{
+	"logType": "deleteButton",
+        "palette": "The name of the current palette",
+	"title": "Name of the deleted button.",
+	"color": "The background color of the robot face.",
+	"emotion": "Emotion displayed by the robot face.",
+	"speech": "The text that is converted to audio as output.",
+	"goal": "The main goal of the communication.",
+	"subgoal": "The sub-goal of the communication.",
+	"proficiency": "The proficiency type of communication."
+}
+```
+Example : 
+```json
+{
+	"logType": "deleteButton",
+        "palette": "Colors",
+	"title": "Blue",
+	"color": "Blue",
+	"emotion": "Neutral",
+	"speech": "Blue",
+	"goal": "Social",
+	"subgoal": "None",
+	"proficiency": "Demonstrating"
+}
+```
+## deletePalette
+This event occurs when the user creates a new palette.
+```json
+{
+	"logType": "deletePalette",
+	"palette": "The title of the deleted palette."
+}
+```
+Example : 
+```json
+{
+	"logType": "deletePalette",
+	"palette": "Colors"
+}
+```
 ## modifyButtonContent
 This event occurs when the user modifies any attribute of a button in an existing palette.
 ```json
