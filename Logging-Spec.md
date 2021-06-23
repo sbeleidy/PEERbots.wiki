@@ -13,6 +13,44 @@ Example :
         "time": "07:51:03 EST"
 }
 ```
+## connectionOpen
+This event occurs when the face and the control of the robot is connected in the network.
+```json
+{
+	"logType": "connectionOpen",
+	"connectionType": "The network interface used.",
+        "connectionData": "Details of the connection specific to the network type."
+}
+```
+Example : 
+```json
+{
+	"logType": "connectionOpen",
+	"connectionType": "AGORA",
+	"connectionData": {
+		"roomName": "Testing Room"
+	}
+}
+```
+## connectionClosed
+This event occurs when the face and the control of the robot is disconnected in the network.
+```json
+{
+	"logType": "connectionClosed",
+	"connectionType": "The network interface used.",
+        "connectionData": "Details of the connection specific to the network type."
+}
+```
+Example : 
+```json
+{
+	"logType": "connectionClosed",
+	"connectionType": "AGORA",
+	"connectionData": {
+		"roomName": "Testing Room"
+	}
+}
+```
 ## createButton
 This event occurs when the user creates a new button in an existing palette.
 ```json
