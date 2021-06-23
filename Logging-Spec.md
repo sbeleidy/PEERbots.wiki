@@ -1,4 +1,4 @@
-# Logging Spec
+# Global Attributes
 All logs will contain the following attributes:
 - *time*\
 Specifies the time the user performs an event.
@@ -14,15 +14,47 @@ Example :
 }
 ```
 # Categorisation
-All log types are derived from the following functionalities - Authoring and Telecommunication.
+Log types are derived from the following functionalities - Authoring and Teleoperation.
 ## Authoring
 - create
+- copy
 - delete
 - modify
+- import
+- export
+- revert
 ## Teleoperation
 - connection
 - select
+- *share*
 - switch
+# Log Types
+List of log types to be documented.
+- connectionOpen
+- connectionClosed
+- *copyButton*
+- createButton
+- createPalette
+- deleteButton
+- deletePalette
+- *exportPalette*
+- *importPalette*
+- modifyButton
+- *modifyGazeX*
+- *modifyGazeY*
+- modifyPaletteTitle
+- *modifyPitch*
+- *modifyRate*
+- *modifyVolume*
+- *revertButton*
+- selectButton
+- *selectLocalTTS*
+- selectQuickTTS
+- *selectSwitchToFace*
+- *selectUpdateTTS*
+- *sharePalette*
+- switchPalette
+- switchVoice
 ## connectionOpen
 This event occurs when the face and the control of the robot is connected.
 ```json
