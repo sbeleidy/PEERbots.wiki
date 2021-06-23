@@ -18,6 +18,7 @@ Log types are derived from the following functionalities
 - Authoring 
 - Teleoperation
 # Authoring
+create, copy, delete, export, import, modify, revert
 ## create
 ### createButton
 This event occurs when the user creates a new button in an existing palette.
@@ -140,26 +141,7 @@ Example:
 ## export
 ## revert
 # Teleoperation
-## initialise
-### initialiseConnection
-This event occurs when the face and the control of the robot is connected.
-```json
-{
-	"logType": "initialiseConnection",
-	"connectionType": "The network interface used.",
-        "connectionData": "Details of the connection specific to the network type."
-}
-```
-Example : 
-```json
-{
-	"logType": "initialiseConnection",
-	"connectionType": "AGORA",
-	"connectionData": {
-		"roomName": "Testing Room"
-	}
-}
-```
+end, initialise, move, rotate, select, switch
 ## end
 ### endConnection
 This event occurs when the face and the control of the robot is disconnected.
@@ -180,8 +162,28 @@ Example :
 	}
 }
 ```
-## rotate
+## initialise
+### initialiseConnection
+This event occurs when the face and the control of the robot is connected.
+```json
+{
+	"logType": "initialiseConnection",
+	"connectionType": "The network interface used.",
+        "connectionData": "Details of the connection specific to the network type."
+}
+```
+Example : 
+```json
+{
+	"logType": "initialiseConnection",
+	"connectionType": "AGORA",
+	"connectionData": {
+		"roomName": "Testing Room"
+	}
+}
+```
 ## move
+## rotate
 ## select
 ### selectButton
 This event occurs when the user selects a button from a palette.
