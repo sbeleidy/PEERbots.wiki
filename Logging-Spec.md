@@ -14,89 +14,12 @@ Example :
 }
 ```
 # Categorisation
-Log types are derived from the following functionalities - Authoring and Teleoperation.
-## Authoring
-- create
-- copy
-- delete
-- modify
-- import
-- export
-- revert
-## Teleoperation
-- connection
-- rotate
-- move
-- select
-- *share*
-- switch
-# Log Types
-List of log types to be documented.
-- openConnection
-- closedConnection
-- *copyButton*
-- createButton
-- createPalette
-- deleteButton
-- deletePalette
-- *exportPalette*
-- *importPalette*
-- modifyButton
-- *modifyGazeX*
-- *modifyGazeY*
-- modifyPaletteTitle
-- *modifyPitch*
-- *modifyRate*
-- *modifyVolume*
-- *revertButton*
-- selectButton
-- *selectLocalTTS*
-- selectQuickTTS
-- *selectSendBlink*
-- *selectSwitchToFace*
-- *selectUpdateTTS*
-- *sharePalette*
-- switchPalette
-- switchVoice
-## connectionOpen
-This event occurs when the face and the control of the robot is connected.
-```json
-{
-	"logType": "openConnection",
-	"connectionType": "The network interface used.",
-        "connectionData": "Details of the connection specific to the network type."
-}
-```
-Example : 
-```json
-{
-	"logType": "openConnection",
-	"connectionType": "AGORA",
-	"connectionData": {
-		"roomName": "Testing Room"
-	}
-}
-```
-## connectionClosed
-This event occurs when the face and the control of the robot is disconnected.
-```json
-{
-	"logType": "closedConnection",
-	"connectionType": "The network interface used.",
-        "connectionData": "Details of the connection specific to the network type."
-}
-```
-Example : 
-```json
-{
-	"logType": "closedConnection",
-	"connectionType": "AGORA",
-	"connectionData": {
-		"roomName": "Testing Room"
-	}
-}
-```
-## createButton
+Log types are derived from the following functionalities
+- Authoring 
+- Teleoperation
+# Authoring
+## create
+### createButton
 This event occurs when the user creates a new button in an existing palette.
 ```json
 {
@@ -111,7 +34,7 @@ Example :
 	"palette": "OldMacDonald-Yoga-PEERbot Palette"
 }
 ```
-## createPalette
+### createPalette
 This event occurs when the user creates a new palette.
 ```json
 {
@@ -126,7 +49,9 @@ Example :
 	"palette": "Palette 6"
 }
 ```
-## deleteButton
+## copy
+## delete
+### deleteButton
 This event occurs when the user deletes a button from a palette.
 ```json
 {
@@ -155,7 +80,7 @@ Example :
 	"proficiency": "Demonstrating"
 }
 ```
-## deletePalette
+### deletePalette
 This event occurs when the user deletes a palette.
 ```json
 {
@@ -170,7 +95,8 @@ Example :
 	"palette": "Colors"
 }
 ```
-## modifyButton
+## modify
+### modifyButton
 This event occurs when the user modifies any attribute of a button in an existing palette.
 ```json
 {
@@ -191,7 +117,7 @@ Example:
 	"attributeChanged": "Goal"
 }
 ```
-## modifyPaletteTitle
+### modifyPaletteTitle
 This event occurs when the user modifies the title of an existing palette.
 ```json
 {
@@ -210,7 +136,54 @@ Example:
 	"attributeChanged": "Title"
 }
 ```
-## selectButton
+## import
+## export
+## revert
+# Teleoperation
+## initialise
+### initialiseConnection
+This event occurs when the face and the control of the robot is connected.
+```json
+{
+	"logType": "initialiseConnection",
+	"connectionType": "The network interface used.",
+        "connectionData": "Details of the connection specific to the network type."
+}
+```
+Example : 
+```json
+{
+	"logType": "initialiseConnection",
+	"connectionType": "AGORA",
+	"connectionData": {
+		"roomName": "Testing Room"
+	}
+}
+```
+## end
+### endConnection
+This event occurs when the face and the control of the robot is disconnected.
+```json
+{
+	"logType": "endConnection",
+	"connectionType": "The network interface used.",
+        "connectionData": "Details of the connection specific to the network type."
+}
+```
+Example : 
+```json
+{
+	"logType": "endConnection",
+	"connectionType": "AGORA",
+	"connectionData": {
+		"roomName": "Testing Room"
+	}
+}
+```
+## rotate
+## move
+## select
+### selectButton
 This event occurs when the user selects a button from a palette.
 ```json
 {
@@ -239,7 +212,7 @@ Example :
 	"proficiency": "Exposure"
 }
 ```
-## selectQuickTTS
+### selectQuickTTS
 This event occurs when the user uses the quick speech method.
 ```json
 {
@@ -254,7 +227,9 @@ Example :
 	"speech": "Good morning everyone!"
 }
 ```
-## switchPalette
+## *share*
+## switch
+### switchPalette
 This event occurs when the user changes the button palette from the control.
 ```json
 {
@@ -271,7 +246,7 @@ Example :
 	"newValue": "Colors"
 }
 ```
-## switchVoice
+### switchVoice
 This event occurs when the user changes the voice of the face from the control.
 ```json
 {
@@ -288,3 +263,40 @@ Example :
 	"newValue": "Lekha"
 }
 ```
+
+
+List of log types to be documented.
+- initialiseConnection
+- initialiseLog
+- *copyButton*
+- createButton
+- createPalette
+- deleteButton
+- deletePalette
+- endConnection
+- endLog
+- *exportPalette*
+- *importPalette*
+- modifyButton
+- *modifyGazeX*
+- *modifyGazeY*
+- modifyPaletteTitle
+- *modifyPitch*
+- *modifyRate*
+- *modifyVolume*
+- *revertButton*
+- selectButton
+- *selectLocalTTS*
+- selectQuickTTS
+- *selectSendBlink*
+- *selectSwitchToFace*
+- *selectUpdateTTS*
+- *sharePalette*
+- switchPalette
+- switchVoice
+
+
+
+
+
+
