@@ -25,6 +25,8 @@ Log types are derived from the following functionalities - Authoring and Teleope
 - revert
 ## Teleoperation
 - connection
+- rotate
+- move
 - select
 - *share*
 - switch
@@ -50,6 +52,7 @@ List of log types to be documented.
 - selectButton
 - *selectLocalTTS*
 - selectQuickTTS
+- *selectSendBlink*
 - *selectSwitchToFace*
 - *selectUpdateTTS*
 - *sharePalette*
