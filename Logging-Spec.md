@@ -13,8 +13,18 @@ Example :
         "time": "07:51:03 EST"
 }
 ```
+# Categorisation
+All log types are derived from the following functionalities - Authoring and Telecommunication.
+## - Authoring\
+- create
+- delete
+- modify
+## - Teleoperation\
+- connection
+- select
+- switch
 ## connectionOpen
-This event occurs when the face and the control of the robot is connected in the network.
+This event occurs when the face and the control of the robot is connected.
 ```json
 {
 	"logType": "connectionOpen",
@@ -33,7 +43,7 @@ Example :
 }
 ```
 ## connectionClosed
-This event occurs when the face and the control of the robot is disconnected in the network.
+This event occurs when the face and the control of the robot is disconnected.
 ```json
 {
 	"logType": "connectionClosed",
