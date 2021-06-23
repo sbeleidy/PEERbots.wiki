@@ -18,7 +18,7 @@ Log types are derived from the following functionalities
 - Authoring 
 - Teleoperation
 # Authoring
-create, copy, delete, export, import, modify, revert
+create, copy, delete, export, hide, import, modify, revert, show
 ## create
 ### createButton
 This event occurs when the user creates a new button in an existing palette.
@@ -51,6 +51,7 @@ Example :
 }
 ```
 ## copy
+### copyButton
 ## delete
 ### deleteButton
 This event occurs when the user deletes a button from a palette.
@@ -137,9 +138,16 @@ Example:
 	"attributeChanged": "Title"
 }
 ```
-## import
 ## export
+### exportPalette
+## hide
+### hidePalette
+## import
+### importPalette
 ## revert
+### revertButton
+## show
+### showPalette
 # Teleoperation
 end, initialise, move, rotate, select, switch
 ## end
@@ -162,6 +170,7 @@ Example :
 	}
 }
 ```
+### endLog
 ## initialise
 ### initialiseConnection
 This event occurs when the face and the control of the robot is connected.
@@ -182,8 +191,12 @@ Example :
 	}
 }
 ```
+### initialiseLog
 ## move
+### moveRobot
 ## rotate
+### rotateLeft
+### rotateRIght
 ## select
 ### selectButton
 This event occurs when the user selects a button from a palette.
@@ -278,6 +291,7 @@ List of log types to be documented.
 - endConnection
 - endLog
 - *exportPalette*
+- *hidePalette*
 - *importPalette*
 - modifyButton
 - *modifyGazeX*
@@ -285,6 +299,7 @@ List of log types to be documented.
 - modifyPaletteTitle
 - *modifyPitch*
 - *modifyRate*
+- *modifySpeed*
 - *modifyVolume*
 - *revertButton*
 - selectButton
@@ -294,6 +309,8 @@ List of log types to be documented.
 - *selectSwitchToFace*
 - *selectUpdateTTS*
 - *sharePalette*
+- *showPalette*
+- *switchConnection*
 - switchPalette
 - switchVoice
 
