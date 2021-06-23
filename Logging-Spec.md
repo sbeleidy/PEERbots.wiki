@@ -15,11 +15,11 @@ Example :
 ```
 # Categorisation
 All log types are derived from the following functionalities - Authoring and Telecommunication.
-## - Authoring
+## Authoring
 - create
 - delete
 - modify
-## - Teleoperation
+## Teleoperation
 - connection
 - select
 - switch
