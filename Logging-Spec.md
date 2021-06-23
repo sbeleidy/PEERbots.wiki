@@ -30,8 +30,8 @@ Log types are derived from the following functionalities - Authoring and Teleope
 - switch
 # Log Types
 List of log types to be documented.
-- connectionOpen
-- connectionClosed
+- openConnection
+- closedConnection
 - *copyButton*
 - createButton
 - createPalette
@@ -59,7 +59,7 @@ List of log types to be documented.
 This event occurs when the face and the control of the robot is connected.
 ```json
 {
-	"logType": "connectionOpen",
+	"logType": "openConnection",
 	"connectionType": "The network interface used.",
         "connectionData": "Details of the connection specific to the network type."
 }
@@ -67,7 +67,7 @@ This event occurs when the face and the control of the robot is connected.
 Example : 
 ```json
 {
-	"logType": "connectionOpen",
+	"logType": "openConnection",
 	"connectionType": "AGORA",
 	"connectionData": {
 		"roomName": "Testing Room"
@@ -78,7 +78,7 @@ Example :
 This event occurs when the face and the control of the robot is disconnected.
 ```json
 {
-	"logType": "connectionClosed",
+	"logType": "closedConnection",
 	"connectionType": "The network interface used.",
         "connectionData": "Details of the connection specific to the network type."
 }
@@ -86,7 +86,7 @@ This event occurs when the face and the control of the robot is disconnected.
 Example : 
 ```json
 {
-	"logType": "connectionClosed",
+	"logType": "closedConnection",
 	"connectionType": "AGORA",
 	"connectionData": {
 		"roomName": "Testing Room"
