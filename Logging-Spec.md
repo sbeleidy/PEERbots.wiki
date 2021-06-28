@@ -15,58 +15,61 @@ Example :
 ```
 # Categorisation
 List of all documented log types.
-* [Authoring](#Authoring)
-   - [create](#create)
-      - createButton
-      - createPalette
-   - [copy](#copy)
-      - copyButton
-   - [delete](#delete) 
-      - deleteButton
-      - deletePalette 
-   - [export](#export) 
-      - exportPalette
-   - [hide](#hide)
-      - hidePalette
-   - [import](#import)
-      - importPalette
-   - [modify](#modify)
-      - modifyButton
-      - modifyGazeX
-      - modifyGazeY
-      - modifyPaletteTitle
-      - modifyPitch
-      - modifyRate
-      - modifySpeed
-      - modifyVolume
-   - [revert](#revert)
-      - revertButton
-   - [share](#share)
-      - sharePalette
-   - [show](#show)
-      - showPalette
-- [Teleoperation](#Teleoperation)
-   - [end](#end)
-      - endConnection
-      - endLog
-   - [initialise](#initialise)
-      - initialiseConnection
-      - *initialiseLog*
-   - [move](#move)
-      - *moveRobot*
-   - [rotate](#rotate)
-      - *rotateLeft*
-      - *rotateRight*
-   - [select](#select)
-      - selectButton
-      - selectQuickTTS
-      - selectSendBlink
-      - selectSwitchToFace
-      - selectUpdateTTS
-   - [switch](#switch) 
-      - switchSendMode
-      - switchPalette
-      - switchVoice
+\
+
+#### [**Authoring**](#Authoring)
+- [create](#create)
+   - createButton
+   - createPalette
+- [copy](#copy)
+   - copyButton
+- [delete](#delete) 
+   - deleteButton
+   - deletePalette 
+- [export](#export) 
+   - exportPalette
+- [hide](#hide)
+   - hidePalette
+- [import](#import)
+   - importPalette
+- [modify](#modify)
+   - modifyButton
+   - modifyGazeX
+   - modifyGazeY
+   - modifyPaletteTitle
+   - modifyPitch
+   - modifyRate
+   - modifySpeed
+   - modifyVolume
+- [revert](#revert)
+   - revertButton
+- [share](#share)
+   - sharePalette
+- [show](#show)
+   - showPalette
+
+#### [**Teleoperation**](#Teleoperation)
+- [end](#end)
+   - endConnection
+   - endLog
+- [initialise](#initialise)
+   - initialiseConnection
+   - *initialiseLog*
+- [move](#move)
+   - *moveRobot*
+- [rotate](#rotate)
+   - *rotateLeft*
+   - *rotateRight*
+- [select](#select)
+   - selectButton
+   - selectQuickTTS
+   - selectSendBlink
+   - selectSwitchToFace
+   - selectUpdateTTS
+- [switch](#switch) 
+   - switchSendMode
+   - switchPalette
+   - switchVoice
    
 # Authoring
 create, copy, delete, export, hide, import, modify, revert, share, show
