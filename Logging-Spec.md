@@ -15,7 +15,7 @@ Example :
 ```
 # Categorisation
 List of all documented log types.
-#### [**Authoring**](#Authoring)
+#### **Authoring**
 - [create](#create)
    - createButton
    - createPalette
@@ -46,7 +46,7 @@ List of all documented log types.
 - [show](#show)
    - showPalette
 
-#### [**Teleoperation**](#Teleoperation)
+#### **Teleoperation**
 - [end](#end)
    - endConnection
    - endLog
