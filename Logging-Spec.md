@@ -15,8 +15,6 @@ Example :
 ```
 # Categorisation
 List of all documented log types.
-\
-
 #### [**Authoring**](#Authoring)
 - [create](#create)
    - createButton
