@@ -214,7 +214,7 @@ Example:
 	"attributeChanged": "GazeX"
 }
 ```
-### modifyGazeX
+### modifyGazeY
 This event occurs when the user modifies the vertical gaze of the robot's eyes.
 ```json
 {
