@@ -14,11 +14,62 @@ Example :
 }
 ```
 # Categorisation
-Log types are derived from the following functionalities
-- Authoring 
-- Teleoperation
+List of all documented log types.
+* [Authoring](#Authoring)
+   - [create](#create)
+      - createButton
+      - createPalette
+   - [copy](#copy)
+      - copyButton
+   - [delete](#delete) 
+      - deleteButton
+      - deletePalette 
+   - [export](#export) 
+      - exportPalette
+   - [hide](#hide)
+      - hidePalette
+   - [import](#import)
+      - importPalette
+   - [modify](#modify)
+      - modifyButton
+      - modifyGazeX
+      - modifyGazeY
+      - modifyPaletteTitle
+      - modifyPitch
+      - modifyRate
+      - modifySpeed
+      - modifyVolume
+   - [revert](#revert)
+      - revertButton
+   - [share](#share)
+      - sharePalette
+   - [show](#show)
+      - showPalette
+- [Teleoperation](#Teleoperation)
+   - [end](#end)
+      - endConnection
+      - endLog
+   - [initialise](#initialise)
+      - initialiseConnection
+      - *initialiseLog*
+   - [move](#move)
+      - *moveRobot*
+   - [rotate](#rotate)
+      - *rotateLeft*
+      - *rotateRight*
+   - [select](#select)
+      - selectButton
+      - selectQuickTTS
+      - selectSendBlink
+      - selectSwitchToFace
+      - selectUpdateTTS
+   - [switch](#switch) 
+      - switchSendMode
+      - switchPalette
+      - switchVoice
+   
 # Authoring
-create, copy, delete, export, hide, import, modify, revert, show
+create, copy, delete, export, hide, import, modify, revert, share, show
 ## create
 ### createButton
 This event occurs when the user creates a new button in an existing palette.
@@ -592,46 +643,5 @@ Example :
 	"newValue": "Lekha"
 }
 ```
-
-
-List of log types to be documented.
-- initialiseConnection
-- *initialiseLog*
-- copyButton
-- createButton
-- createPalette
-- deleteButton
-- deletePalette
-- endConnection
-- endLog
-- exportPalette
-- hidePalette
-- importPalette
-- modifyButton
-- modifyGazeX
-- modifyGazeY
-- modifyPaletteTitle
-- modifyPitch
-- modifyRate
-- modifySpeed
-- modifyVolume
-- *moveRobot*
-- revertButton
-- *rotateLeft*
-- *rotateRight*
-- selectButton
-- selectQuickTTS
-- selectSendBlink
-- selectSwitchToFace
-- selectUpdateTTS
-- sharePalette
-- showPalette
-- switchSendMode
-- switchPalette
-- switchVoice
-
-
-
-
 
 
