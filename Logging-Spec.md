@@ -498,7 +498,7 @@ Example :
 }
 ```
 ### initialiseLog
-This event occurs when the use switched the Data Logging on.
+This event occurs when the use switched the Data Log on.
 ```json
 {
 	"logType": "initialiseLog",
