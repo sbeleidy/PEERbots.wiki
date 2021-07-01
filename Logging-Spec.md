@@ -52,7 +52,7 @@ List of all documented log types.
    - endLog
 - [initialise](#initialise)
    - initialiseConnection
-   - *initialiseLog*
+   - initialiseLog
 - [move](#move)
    - *moveRobot*
 - [rotate](#rotate)
