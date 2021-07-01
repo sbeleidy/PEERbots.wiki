@@ -1,6 +1,19 @@
 # Global Attributes
 All logs will contain the following attributes:
-- *time*\
+#### *date*
+Specifies the local date. 
+```json
+{
+        "date": "The current date (yyyy-mm-dd)"
+}
+```
+Example :
+```json
+{
+        "date": "2021-07-01"
+}
+```
+#### *time*
 Specifies the time the user performs an event.
 ```json
 {
