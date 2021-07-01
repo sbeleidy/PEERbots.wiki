@@ -228,7 +228,24 @@ This event occurs when the user imports a palette through a .csv file.
 ```json
 {
 	"logType": "importPalette",
-	"palette": "The title of the imported palette."
+	"palette": "The title of the imported palette.",
+	"buttons": [{
+		"title": "Name of the deleted button.",
+		"color": "The background color of the robot face.",
+		"emotion": "Emotion displayed by the robot face.",
+		"speech": "The text that is converted to audio as output.",
+		"goal": "The main goal of the communication.",
+		"subgoal": "The sub-goal of the communication.",
+		"proficiency": "The proficiency type of communication."
+	}, {
+		"title": "Name of the deleted button.",
+		"color": "The background color of the robot face.",
+		"emotion": "Emotion displayed by the robot face.",
+		"speech": "The text that is converted to audio as output.",
+		"goal": "The main goal of the communication.",
+		"subgoal": "The sub-goal of the communication.",
+		"proficiency": "The proficiency type of communication."
+	}]
 }
 ```
 Example : 
