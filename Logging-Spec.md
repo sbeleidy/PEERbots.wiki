@@ -498,6 +498,36 @@ Example :
 }
 ```
 ### initialiseLog
+This event occurs when the use switched the Data Logging on.
+```json
+{
+	"logType": "initialiseLog",
+        "palette": "The current palette.",
+	"volume": "The volume of the robot.",
+        "rate": "The rate of the robot.",
+        "pitch": "The pitch of the robot.",
+        "gazeY": "The vertical gaze of the robot.",
+        "gazeX": "The horizontal gaze of the robot.",
+        "speed": "The speed of the robot.",
+        "connectionType": "The network interface used.",
+        "connectionData": "Details of the connection specific to the network type."
+}
+```
+Example : 
+```json
+{
+	"logType": "initialiseLog",
+        "palette": "Colors",
+	"volume": 0.5,
+        "rate": 1,
+        "pitch": 1,
+        "gazeY": 15,
+        "gazeX": 0,
+        "speed": 2,
+        "connectionType": "None",
+        "connectionData": "null"
+}
+```
 ## move
 ### moveRobot
 This event occurs when the user changes the robots position.
