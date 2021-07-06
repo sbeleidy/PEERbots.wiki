@@ -61,7 +61,7 @@ Terminology will focus on the intent of the user and logging types are broken do
    - uncheckLocalTTS
 - [update](#update)
    - updateTTS
-#### Global Attributes
+### Global Attributes
 ```json
 {
         "date": "The current date (yyyy-mm-dd)",
@@ -73,7 +73,6 @@ Example :
 {
         "date": "2021-07-01",
         "time": "07:51:03 EST"
-
 }
 ```
 
@@ -193,7 +192,7 @@ This event occurs when the user exports a palette.
 	"logType": "exportPalette",
 	"palette": "The title of the palette to be exported.",
         "buttons": [{
-		"title": "Name of the exported button.",
+		"title": "Name of the first exported button.",
 		"color": "The background color of the robot face.",
 		"emotion": "Emotion displayed by the robot face.",
 		"speech": "The text that is converted to audio as output.",
@@ -201,7 +200,7 @@ This event occurs when the user exports a palette.
 		"subgoal": "The sub-goal of the communication.",
 		"proficiency": "The proficiency type of communication."
 	}, {
-		"title": "Name of the exported button.",
+		"title": "Name of the following exported button.",
 		"color": "The background color of the robot face.",
 		"emotion": "Emotion displayed by the robot face.",
 		"speech": "The text that is converted to audio as output.",
@@ -215,7 +214,24 @@ Example :
 ```json
 {
 	"logType": "exportPalette",
-	"palette": "Colors"
+	"palette": "Colors",
+         "buttons": [{
+		"title": "Light Blue",
+		"color": "Light Blue",
+		"emotion": "Neutral",
+		"speech": "Light Blue",
+		"goal": "None",
+		"subgoal": "None",
+		"proficiency": "None"
+	}, {
+		"title": "Blue",
+		"color": "Blue",
+		"emotion": "Neutral",
+		"speech": "Blue",
+		"goal": "None",
+		"subgoal": "None",
+		"proficiency": "None"
+	}]
 }
 ```
 ## hide
@@ -242,7 +258,7 @@ This event occurs when the user imports a palette through a .csv file.
 	"logType": "importPalette",
 	"palette": "The title of the imported palette.",
 	"buttons": [{
-		"title": "Name of the imported button.",
+		"title": "Name of the first imported button.",
 		"color": "The background color of the robot face.",
 		"emotion": "Emotion displayed by the robot face.",
 		"speech": "The text that is converted to audio as output.",
@@ -250,7 +266,7 @@ This event occurs when the user imports a palette through a .csv file.
 		"subgoal": "The sub-goal of the communication.",
 		"proficiency": "The proficiency type of communication."
 	}, {
-		"title": "Name of the imported button.",
+		"title": "Name of the following imported button.",
 		"color": "The background color of the robot face.",
 		"emotion": "Emotion displayed by the robot face.",
 		"speech": "The text that is converted to audio as output.",
@@ -265,14 +281,23 @@ Example :
 {
 	"logType": "importPalette",
 	"palette": "Colors 2",
-        "buttons": [{"palette": "Light Blue",
-	"title": "Good morning everyone",
-	"color": "Light Blue",
-	"emotion": "Happy",
-	"speech": "Good morning everyone",
-	"goal": "Communication",
-	"subgoal": "Greetings",
-	"proficiency": "Exposure"}]
+        "buttons": [{
+		"title": "Magenta",
+		"color": "Magenta",
+		"emotion": "Neutral",
+		"speech": "Magenta",
+		"goal": "None",
+		"subgoal": "None",
+		"proficiency": "None"
+	}, {
+		"title": "Brown",
+		"color": "Brown",
+		"emotion": "Neutral",
+		"speech": "Brown",
+		"goal": "None",
+		"subgoal": "None",
+		"proficiency": "None"
+	}]
 }
 ```
 ## modify
@@ -478,21 +503,21 @@ Example :
 	"logType": "sharePalette",
 	"palette": "First Meeting-PEERbot Palette",
         "buttons": [{
-		"title": "Name of the imported button.",
-		"color": "The background color of the robot face.",
-		"emotion": "Emotion displayed by the robot face.",
-		"speech": "The text that is converted to audio as output.",
-		"goal": "The main goal of the communication.",
-		"subgoal": "The sub-goal of the communication.",
-		"proficiency": "The proficiency type of communication."
+		"title": "Hi",
+		"color": "Yellow",
+		"emotion": "Happy",
+		"speech": "Hi",
+		"goal": "Communication",
+		"subgoal": "Expressive language",
+		"proficiency": "Exposure"
 	}, {
-		"title": "Name of the imported button.",
-		"color": "The background color of the robot face.",
-		"emotion": "Emotion displayed by the robot face.",
-		"speech": "The text that is converted to audio as output.",
-		"goal": "The main goal of the communication.",
-		"subgoal": "The sub-goal of the communication.",
-		"proficiency": "The proficiency type of communication."
+		"title": "I am a baby robot",
+		"color": "Pink",
+		"emotion": "Surprised",
+		"speech": "I am a baby robot",
+		"goal": "Communication",
+		"subgoal": "Expressive language",
+		"proficiency": "Understanding"
 	}]
 }
 ```
@@ -662,7 +687,7 @@ This event occurs when the use switched the Data Log on.
         "connectionType": "The network interface used.",
         "connectionData": "Details of the connection specific to the network type.",
         "currentVoice": "The voice the robot face is currently using.",
-        "localTTS": "The local text-to-speech checkbox is selected."
+        "localTTS": "The local text-to-speech checkbox is selected?"
 }
 ```
 Example : 
@@ -779,16 +804,16 @@ Example :
 ```
 ## update
 ### updateTTS
-This event occurs when the user updates the Text-To-Speech configuration in the Speech Panel.
+This event occurs when the user updates the text-to-speech configuration in control.
 ```json
 {
-	"logType": "updateTTS",
+	"logType": "updateTTS"
 }
 ```
 Example : 
 ```json
 {
-	"logType": "updateTTS",
+	"logType": "updateTTS"
 }
 ```
 
