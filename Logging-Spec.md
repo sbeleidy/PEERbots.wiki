@@ -537,7 +537,7 @@ Example :
 }
 ```
 ## Teleoperation
-blink, change, end, initialise, move, rotate, switchTo, say, toggle, update.
+blink, change, end, initialize, move, rotate, switchTo, say, toggle, update.
 ## blink
 ### blinkRobot
 This even occurs when the user selects the send blink button in the control.
@@ -653,12 +653,12 @@ Example :
 	"logType": "endLog",
 }
 ```
-## initialise
-### initialiseConnection
+## initialize
+### initializeConnection
 This event occurs when the face and the control of the robot is connected.
 ```json
 {
-	"logType": "initialiseConnection",
+	"logType": "initializeConnection",
 	"connectionType": "The network interface used.",
         "connectionData": "Details of the connection specific to the network type."
 }
@@ -666,18 +666,18 @@ This event occurs when the face and the control of the robot is connected.
 Example : 
 ```json
 {
-	"logType": "initialiseConnection",
+	"logType": "initializeConnection",
 	"connectionType": "AGORA",
 	"connectionData": {
 		"roomName": "Testing Room"
 	}
 }
 ```
-### initialiseLog
+### initializeLog
 This event occurs when the use switched the Data Log on.
 ```json
 {
-	"logType": "initialiseLog",
+	"logType": "initializeLog",
         "palette": "The current palette.",
 	"volume": "The volume of the robot.",
         "rate": "The rate of the robot.",
@@ -688,13 +688,13 @@ This event occurs when the use switched the Data Log on.
         "connectionType": "The network interface used.",
         "connectionData": "Details of the connection specific to the network type.",
         "currentVoice": "The voice the robot face is currently using.",
-        "localTTS": "The local text-to-speech configuration"
+        "localTTS": "The local text-to-speech checkbox configuration"
 }
 ```
 Example : 
 ```json
 {
-	"logType": "initialiseLog",
+	"logType": "initializeLog",
         "palette": "Colors",
 	"volume": 0.5,
         "rate": 1,
@@ -705,7 +705,7 @@ Example :
         "connectionType": "None",
         "connectionData": "null",
         "currentVoice": "Alex",
-        "localTTS": "on"
+        "localTTS": "On"
 }
 ```
 ## move
