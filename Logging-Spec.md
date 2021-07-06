@@ -537,7 +537,7 @@ Example :
 }
 ```
 ## Teleoperation
-blink, change, check, end, initialise, move, rotate, switchTo, say, uncheck, update.
+blink, change, end, initialise, move, rotate, switchTo, say, toggle, update.
 ## blink
 ### blinkRobot
 This even occurs when the user selects the send blink button in the control.
@@ -818,7 +818,7 @@ Example :
 	"proficiency": "Exposure"
 }
 ```
-### talkQuick
+### sayQuick
 This event occurs when the user uses the quick speech method.
 ```json
 {
