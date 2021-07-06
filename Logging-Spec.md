@@ -78,7 +78,7 @@ Example :
 ```
 
 ## Authoring
-create, copy, delete, export, hide, import, modify, revert, share, show
+create, copy, delete, export, hide, import, modify, revert, share, showAll
 ## create
 ### createButton
 This event occurs when the user creates a new button in an existing palette.
