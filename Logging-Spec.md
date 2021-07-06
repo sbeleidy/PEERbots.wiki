@@ -1,34 +1,6 @@
-# Global Attributes
-All logs will contain the following attributes:
-#### *date*
-Specifies the local date. 
-```json
-{
-        "date": "The current date (yyyy-mm-dd)"
-}
-```
-Example :
-```json
-{
-        "date": "2021-07-01"
-}
-```
-#### *time*
-Specifies the time the user performs an event.
-```json
-{
-        "time": "The time the event occurred (local)"
-}
-```
-Example :
-```json
-{
-        "time": "07:51:03 EST"
-}
-```
-# Categorisation
-List of all documented log types.
-#### **Authoring**
+This document outlines all the logging capabilities we plan to implement in the PEERBots app. 
+Each logging type is named keeping in mind the intent of the user and are broken down into two categories - **Authoring** and **Teleoperation**.
+#### Authoring
 - [create](#create)
    - createButton
    - createPalette
@@ -57,31 +29,63 @@ List of all documented log types.
 - [share](#share)
    - sharePalette
 - [show](#show)
-   - showPalette
+   - showAllPalettes
 
 #### **Teleoperation**
 - [end](#end)
    - endConnection
    - endLog
-- [initialise](#initialise)
-   - initialiseConnection
-   - initialiseLog
+- [initialize](#initialize)
+   - initializeConnection
+   - initializeLog
 - [move](#move)
    - *moveRobot*
+   - blinkRobot
 - [rotate](#rotate)
-   - *rotateLeft*
-   - *rotateRight*
+   - *rotateCounterClockwise*
+   - *rotateClockwise*
 - [select](#select)
-   - selectButton
-   - selectQuickTTS
-   - selectSendBlink
-   - selectSwitchToFace
-   - selectUpdateTTS
-- [switch](#switch) 
-   - switchSendMode
-   - switchPalette
-   - switchVoice
-   
+   - talkButton
+   - talkQuick
+   - updateTTS
+   - checkLocalTTS
+   - uncheckLocalTTS
+- [change](#change)
+   - changeConnection
+   - changePalette
+   - changeVoice
+- [switchTo](#switchTo) 
+   - switchToFace
+   - switchToController
+
+Additionally, all logs will contain the following attributes:
+#### *date*
+Specifies the local date. 
+```json
+{
+        "date": "The current date (yyyy-mm-dd)"
+}
+```
+Example :
+```json
+{
+        "date": "2021-07-01"
+}
+```
+#### *time*
+Specifies the time the user performs an event.
+```json
+{
+        "time": "The time the event occurred (local)"
+}
+```
+Example :
+```json
+{
+        "time": "07:51:03 EST"
+}
+```
+
 # Authoring
 create, copy, delete, export, hide, import, modify, revert, share, show
 ## create
@@ -540,7 +544,9 @@ This event occurs when the use switched the Data Log on.
         "gazeX": "The horizontal gaze of the robot.",
         "speed": "The speed of the robot.",
         "connectionType": "The network interface used.",
-        "connectionData": "Details of the connection specific to the network type."
+        "connectionData": "Details of the connection specific to the network type.",
+        "currentVoice": "The voice the robot face is currently using.",
+        "localTTS": "The current value of the local text to speech configuration"
 }
 ```
 Example : 
@@ -555,17 +561,19 @@ Example :
         "gazeX": 0,
         "speed": 2,
         "connectionType": "None",
-        "connectionData": "null"
+        "connectionData": "null",
+        "currentVoice": "Alex",
+        "localTTS": 1
 }
 ```
 ## move
 ### moveRobot
 This event occurs when the user changes the robots position.
 ## rotate
-### rotateLeft
-This event occurs when the user rotates the robot to the left.
-### rotateRight
-This event occurs when the user rotates the robot to the right.
+### rotateCounterClockwise
+This event occurs when the user rotates the robot counter clockwise.
+### rotateClockwise
+This event occurs when the user rotates the robot clockwise.
 ## select
 ### selectButton
 This event occurs when the user selects a button from a palette.
