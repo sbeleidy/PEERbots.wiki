@@ -1,5 +1,5 @@
 This document outlines all the logging capabilities we plan to implement in the PEERBots app. 
-Each logging type is named keeping in mind the intent of the user and are broken down into two categories - **Authoring** and **Teleoperation**.
+Terminology will focus on the intent of the user and logging types are broken down into two categories - [**Authoring**](#Authoring) and [**Teleoperation**](#Teleoperation). Additionally, all logs will contain some [**global attributes**](#Global-Attributes) and hence will not be included in the documentation of each individual logging capability.
 #### Authoring
 - [create](#create)
    - createButton
@@ -28,10 +28,18 @@ Each logging type is named keeping in mind the intent of the user and are broken
    - revertButton
 - [share](#share)
    - sharePalette
-- [show](#show)
+- [showAll](#showAll)
    - showAllPalettes
 
 #### **Teleoperation**
+- [blink](#blink)
+   - blinkRobot
+- [change](#change)
+   - changeConnection
+   - changePalette
+   - changeVoice
+- [check](#check)
+   - checkLocalTTS
 - [end](#end)
    - endConnection
    - endLog
@@ -40,53 +48,36 @@ Each logging type is named keeping in mind the intent of the user and are broken
    - initializeLog
 - [move](#move)
    - *moveRobot*
-   - blinkRobot
 - [rotate](#rotate)
    - *rotateCounterClockwise*
    - *rotateClockwise*
-- [select](#select)
-   - talkButton
-   - talkQuick
-   - updateTTS
-   - checkLocalTTS
-   - uncheckLocalTTS
-- [change](#change)
-   - changeConnection
-   - changePalette
-   - changeVoice
 - [switchTo](#switchTo) 
    - switchToFace
    - switchToController
-
-Additionally, all logs will contain the following attributes:
-#### *date*
-Specifies the local date. 
+- [talk](#talk)
+   - talkButton
+   - talkQuick
+- [uncheck](#uncheck)
+   - uncheckLocalTTS
+- [update](#update)
+   - updateTTS
+#### Global Attributes
 ```json
 {
-        "date": "The current date (yyyy-mm-dd)"
-}
-```
-Example :
-```json
-{
-        "date": "2021-07-01"
-}
-```
-#### *time*
-Specifies the time the user performs an event.
-```json
-{
+        "date": "The current date (yyyy-mm-dd)",
         "time": "The time the event occurred (local)"
 }
 ```
 Example :
 ```json
 {
+        "date": "2021-07-01",
         "time": "07:51:03 EST"
+
 }
 ```
 
-# Authoring
+## Authoring
 create, copy, delete, export, hide, import, modify, revert, share, show
 ## create
 ### createButton
@@ -200,7 +191,24 @@ This event occurs when the user exports a palette.
 ```json
 {
 	"logType": "exportPalette",
-	"palette": "The title of the palette to be exported."
+	"palette": "The title of the palette to be exported.",
+        "buttons": [{
+		"title": "Name of the exported button.",
+		"color": "The background color of the robot face.",
+		"emotion": "Emotion displayed by the robot face.",
+		"speech": "The text that is converted to audio as output.",
+		"goal": "The main goal of the communication.",
+		"subgoal": "The sub-goal of the communication.",
+		"proficiency": "The proficiency type of communication."
+	}, {
+		"title": "Name of the exported button.",
+		"color": "The background color of the robot face.",
+		"emotion": "Emotion displayed by the robot face.",
+		"speech": "The text that is converted to audio as output.",
+		"goal": "The main goal of the communication.",
+		"subgoal": "The sub-goal of the communication.",
+		"proficiency": "The proficiency type of communication."
+	}]
 }
 ```
 Example : 
@@ -234,7 +242,7 @@ This event occurs when the user imports a palette through a .csv file.
 	"logType": "importPalette",
 	"palette": "The title of the imported palette.",
 	"buttons": [{
-		"title": "Name of the deleted button.",
+		"title": "Name of the imported button.",
 		"color": "The background color of the robot face.",
 		"emotion": "Emotion displayed by the robot face.",
 		"speech": "The text that is converted to audio as output.",
@@ -242,7 +250,7 @@ This event occurs when the user imports a palette through a .csv file.
 		"subgoal": "The sub-goal of the communication.",
 		"proficiency": "The proficiency type of communication."
 	}, {
-		"title": "Name of the deleted button.",
+		"title": "Name of the imported button.",
 		"color": "The background color of the robot face.",
 		"emotion": "Emotion displayed by the robot face.",
 		"speech": "The text that is converted to audio as output.",
@@ -256,7 +264,15 @@ Example :
 ```json
 {
 	"logType": "importPalette",
-	"palette": "Colors 2"
+	"palette": "Colors 2",
+        "buttons": [{"palette": "Light Blue",
+	"title": "Good morning everyone",
+	"color": "Light Blue",
+	"emotion": "Happy",
+	"speech": "Good morning everyone",
+	"goal": "Communication",
+	"subgoal": "Greetings",
+	"proficiency": "Exposure"}]
 }
 ```
 ## modify
@@ -287,8 +303,7 @@ This event occurs when the user modifies the horizontal gaze of the robot's eyes
 {
     	"logType": "modifyGazeX",
     	"previousValue": "The previous horizontal gaze value.",
-    	"newValue": "The updated horizontal gaze value.",
-    	"attributeChanged": "GazeX"
+    	"newValue": "The updated horizontal gaze value."
 }
 ```
 Example:
@@ -296,8 +311,7 @@ Example:
 {
 	"logType": "modifyGazeX",
 	"previousValue": -45,
-	"newValue": 45,
-	"attributeChanged": "GazeX"
+	"newValue": 45
 }
 ```
 ### modifyGazeY
@@ -306,8 +320,7 @@ This event occurs when the user modifies the vertical gaze of the robot's eyes.
 {
     	"logType": "modifyGazeY",
     	"previousValue": "The previous vertical gaze value.",
-    	"newValue": "The updated vertical gaze value.",
-    	"attributeChanged": "GazeY"
+    	"newValue": "The updated vertical gaze value."
 }
 ```
 Example:
@@ -315,8 +328,7 @@ Example:
 {
 	"logType": "modifyGazeY",
 	"previousValue": -35,
-	"newValue": 15,
-	"attributeChanged": "GazeY"
+	"newValue": 15
 }
 ```
 ### modifyPaletteTitle
@@ -325,8 +337,7 @@ This event occurs when the user modifies the title of an existing palette.
 {
     	"logType": "modifyPaletteTitle",
     	"previousValue": "The previous name of the palette.",
-    	"newValue": "The updated title of the palette.",
-    	"attributeChanged": "Title"
+    	"newValue": "The updated title of the palette."
 }
 ```
 Example:
@@ -334,8 +345,7 @@ Example:
 {
 	"logType": "modifyPaletteTitle",
 	"previousValue": "Funny Robot Jokes",
-	"newValue": "Happy Robot Jokes",
-	"attributeChanged": "Title"
+	"newValue": "Happy Robot Jokes"
 }
 ```
 ### modifyPitch
@@ -344,8 +354,7 @@ This event occurs when the user modifies the pitch of the robot's voice.
 {
     	"logType": "modifyPitch",
     	"previousValue": "The previous pitch value",
-    	"newValue": "The updated pitch value",
-    	"attributeChanged": "Pitch"
+    	"newValue": "The updated pitch value"
 }
 ```
 Example:
@@ -353,8 +362,7 @@ Example:
 {
 	"logType": "modifyPitch",
 	"previousValue": 0.1,
-	"newValue": 2,
-	"attributeChanged": "Pitch"
+	"newValue": 2
 }
 ```
 ### modifyRate
@@ -363,8 +371,7 @@ This event occurs when the user modifies the speed/rate of the robot's voice.
 {
     	"logType": "modifyRate",
     	"previousValue": "The previous rate value",
-    	"newValue": "The updated rate value",
-    	"attributeChanged": "Rate"
+    	"newValue": "The updated rate value"
 }
 ```
 Example:
@@ -372,8 +379,7 @@ Example:
 {
 	"logType": "modifyRate",
 	"previousValue": 0.1,
-	"newValue": 3,
-	"attributeChanged": "Rate"
+	"newValue": 3
 }
 ```
 ### modifySpeed
@@ -382,17 +388,15 @@ This event occurs when the user modifies the speed of the robot.
 {
     	"logType": "modifySpeed",
     	"previousValue": "The previous speed.",
-    	"newValue": "The updated speed.",
-    	"attributeChanged": "Speed"
+    	"newValue": "The updated speed."
 }
 ```
 Example:
 ```json
 {
-	"logType": "modifyVolume",
+	"logType": "modifySpeed",
 	"previousValue": 0.1,
-	"newValue": 3,
-	"attributeChanged": "Volume"
+	"newValue": 3
 }
 ```
 ### modifyVolume
@@ -401,8 +405,7 @@ This event occurs when the user modifies the volume of the robot's voice.
 {
     	"logType": "modifyVolume",
     	"previousValue": "The previous volume.",
-    	"newValue": "The updated volume.",
-    	"attributeChanged": "Volume"
+    	"newValue": "The updated volume."
 }
 ```
 Example:
@@ -410,8 +413,7 @@ Example:
 {
 	"logType": "modifyVolume",
 	"previousValue": 0.1,
-	"newValue": 3,
-	"attributeChanged": "Volume"
+	"newValue": 3
 }
 ```
 ## revert
@@ -450,34 +452,148 @@ This event occurs when the user shares a palette.
 ```json
 {
 	"logType": "sharePalette",
-	"palette": "The title of the shared palette."
+	"palette": "The title of the shared palette.",
+        "buttons": [{
+		"title": "Name of the shared button.",
+		"color": "The background color of the robot face.",
+		"emotion": "Emotion displayed by the robot face.",
+		"speech": "The text that is converted to audio as output.",
+		"goal": "The main goal of the communication.",
+		"subgoal": "The sub-goal of the communication.",
+		"proficiency": "The proficiency type of communication."
+	}, {
+		"title": "Name of the shared button.",
+		"color": "The background color of the robot face.",
+		"emotion": "Emotion displayed by the robot face.",
+		"speech": "The text that is converted to audio as output.",
+		"goal": "The main goal of the communication.",
+		"subgoal": "The sub-goal of the communication.",
+		"proficiency": "The proficiency type of communication."
+	}]
 }
 ```
 Example : 
 ```json
 {
 	"logType": "sharePalette",
-	"palette": "First Meeting-PEERbot Palette"
+	"palette": "First Meeting-PEERbot Palette",
+        "buttons": [{
+		"title": "Name of the imported button.",
+		"color": "The background color of the robot face.",
+		"emotion": "Emotion displayed by the robot face.",
+		"speech": "The text that is converted to audio as output.",
+		"goal": "The main goal of the communication.",
+		"subgoal": "The sub-goal of the communication.",
+		"proficiency": "The proficiency type of communication."
+	}, {
+		"title": "Name of the imported button.",
+		"color": "The background color of the robot face.",
+		"emotion": "Emotion displayed by the robot face.",
+		"speech": "The text that is converted to audio as output.",
+		"goal": "The main goal of the communication.",
+		"subgoal": "The sub-goal of the communication.",
+		"proficiency": "The proficiency type of communication."
+	}]
 }
 ```
-## show
-### showPalette
+## showAll
+### showAllPalettes
 This event occurs when the user displays hidden palette.
 ```json
 {
-	"logType": "showPalette",
-	"palette": ["The title of the previously hidden palette/s."]
+	"logType": "showAllPalettes",
+	"palettes": ["The title of the previously hidden palette/s."]
 }
 ```
 Example : 
 ```json
 {
-	"logType": "showPalette",
-	"palette": ["Colors", "Funny Robot Jokes"]
+	"logType": "showAllPalettes",
+	"palettes": ["Colors", "Funny Robot Jokes"]
 }
 ```
-# Teleoperation
-end, initialise, move, rotate, select, switch
+## Teleoperation
+blink, change, check, end, initialise, move, rotate, switchTo, talk, uncheck, update.
+## blink
+### blinkRobot
+This even occurs when the user selects the send blink button in the control.
+```json
+{
+	"logType": "blinkRobot"
+}
+```
+Example : 
+```json
+{
+	"logType": "blinkRobot"
+}
+```
+## change
+### changeConnection
+This event occurs when the user changes the connection mode of the robot.
+```json
+{
+	"logType": "changeConnection",
+	"previousValue": "The previous send mode selected.",
+	"newValue": "The new send mode the user switched to."
+}
+```
+Example : 
+```json
+{
+	"logType": "changeConnection",
+	"previousValue": "HTTP",
+	"newValue": "Agora"
+}
+```
+### changePalette
+This event occurs when the user changes the button palette from the control.
+```json
+{
+	"logType": "changePalette",
+	"previousValue": "The previous palette selected.",
+	"newValue": "The new palette the user switched to."
+}
+```
+Example : 
+```json
+{
+	"logType": "changePalette",
+	"previousValue": "Funny Robot Jokes",
+	"newValue": "Colors"
+}
+```
+### changeVoice
+This event occurs when the user changes the voice of the face from the control.
+```json
+{
+	"logType": "changeVoice",
+	"previousValue": "The previous voice selected.",
+	"newValue": "The new voice the user switched to."
+}
+```
+Example : 
+```json
+{
+	"logType": "changeVoice",
+	"previousValue": "Alex",
+	"newValue": "Lekha"
+}
+```
+## check
+### checkLocalTTS
+This event occurs when the user selects the local text-to-speech checkbox.
+```json
+{
+	"logType": "checkLocalTTS"
+}
+```
+Example : 
+```json
+{
+	"logType": "checkLocalTTS"
+}
+```
 ## end
 ### endConnection
 This event occurs when the face and the control of the robot is disconnected.
@@ -546,7 +662,7 @@ This event occurs when the use switched the Data Log on.
         "connectionType": "The network interface used.",
         "connectionData": "Details of the connection specific to the network type.",
         "currentVoice": "The voice the robot face is currently using.",
-        "localTTS": "The current value of the local text to speech configuration"
+        "localTTS": "The local text-to-speech checkbox is selected."
 }
 ```
 Example : 
@@ -563,7 +679,7 @@ Example :
         "connectionType": "None",
         "connectionData": "null",
         "currentVoice": "Alex",
-        "localTTS": 1
+        "localTTS": "yes"
 }
 ```
 ## move
@@ -574,12 +690,38 @@ This event occurs when the user changes the robots position.
 This event occurs when the user rotates the robot counter clockwise.
 ### rotateClockwise
 This event occurs when the user rotates the robot clockwise.
-## select
-### selectButton
+##switchTo
+### switchToControl
+This event occurs when the users switches from the robot face to the control on their device.
+```json
+{
+	"logType": "switchToControl"
+}
+```
+Example : 
+```json
+{
+	"logType": "switchToControl"
+}
+### switchToFace
+This event occurs when the users switches from control to robot face on their device.
+```json
+{
+	"logType": "switchToFace"
+}
+```
+Example : 
+```json
+{
+	"logType": "switchToFace"
+}
+```
+## talk
+### talkButton
 This event occurs when the user selects a button from a palette.
 ```json
 {
-	"logType": "selectButton",
+	"logType": "talkButton",
         "palette": "The name of the current palette",
 	"title": "Name of the button.",
 	"color": "The background color of the robot face.",
@@ -593,7 +735,7 @@ This event occurs when the user selects a button from a palette.
 Example : 
 ```json
 {
-	"logType": "selectButton",
+	"logType": "talkButton",
         "palette": "OldMacDonald-Yoga-PEERbot Palette",
 	"title": "Good morning everyone",
 	"color": "Light Blue",
@@ -604,113 +746,51 @@ Example :
 	"proficiency": "Exposure"
 }
 ```
-### selectQuickTTS
+### talkQuick
 This event occurs when the user uses the quick speech method.
 ```json
 {
-	"logType": "selectQuickTTS",
+	"logType": "talkQuick",
+        "palette": "The name of the palette currently loaded",
 	"speech": "The text that is sent to the face to be converted to audio as output."
 }
 ```
 Example : 
 ```json
 {
-	"logType": "selectQuickTTS",
+	"logType": "talkQuick",
+        "palette": "OldMacDonald-Yoga-PEERbot Palette",
 	"speech": "Good morning everyone!"
 }
 ```
-### selectSendBlink
-This event occurs when the users wants to make the robot face blink.
+## uncheck
+### uncheckLocalTTS
+This event occurs when the user deselects the local text-to-speech checkbox.
 ```json
 {
-	"logType": "selectSendBlink"
+	"logType": "uncheckLocalTTS"
 }
 ```
 Example : 
 ```json
 {
-	"logType": "selectSendBlink"
+	"logType": "uncheckLocalTTS"
 }
 ```
-### selectSwitchToFace
-This event occurs when the users switches from control to robot face on their device.
-```json
-{
-	"logType": "selectSwitchToFace"
-}
-```
-Example : 
-```json
-{
-	"logType": "selectSwitchToFace"
-}
-```
-### selectUpdateTTS
+## update
+### updateTTS
 This event occurs when the user updates the Text-To-Speech configuration in the Speech Panel.
 ```json
 {
-	"logType": "selectUpdateTTS",
-        "LocalTTS" : "If Local Text-To-Speech is selected. (True/False)"
+	"logType": "updateTTS",
 }
 ```
 Example : 
 ```json
 {
-	"logType": "selectUpdateTTS",
-        "LocalTTS" : "True"
+	"logType": "updateTTS",
 }
 ```
-## switch
-### switchSendMode 
-This event occurs when the user changes the connection mode of the robot.
-```json
-{
-	"logType": "switchSendMode",
-	"previousValue": "The previous send mode selected.",
-	"newValue": "The new send mode the user switched to."
-}
-```
-Example : 
-```json
-{
-	"logType": "switchSendMode",
-	"previousValue": "HTTP",
-	"newValue": "Agora"
-}
-```
-### switchPalette
-This event occurs when the user changes the button palette from the control.
-```json
-{
-	"logType": "switchPalette",
-	"previousValue": "The previous palette selected.",
-	"newValue": "The new palette the user switched to."
-}
-```
-Example : 
-```json
-{
-	"logType": "switchPalette",
-	"previousValue": "Funny Robot Jokes",
-	"newValue": "Colors"
-}
-```
-### switchVoice
-This event occurs when the user changes the voice of the face from the control.
-```json
-{
-	"logType": "switchVoice",
-	"previousValue": "The previous voice selected.",
-	"newValue": "The new voice the user switched to."
-}
-```
-Example : 
-```json
-{
-	"logType": "switchVoice",
-	"previousValue": "Alex",
-	"newValue": "Lekha"
-}
-```
+
 
 
