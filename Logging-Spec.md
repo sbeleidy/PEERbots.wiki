@@ -1,5 +1,5 @@
 This document outlines all the logging capabilities we plan to implement in the PEERBots app. 
-Terminology will focus on the intent of the user and logging types are broken down into two categories - [**Authoring**](#Authoring) and [**Teleoperation**](#Teleoperation). Additionally, all logs will contain some [**global attributes**](#Global-Attributes) and hence will not be included in the documentation of each individual logging capability.
+Terminology will focus on the intent of the user and the logging types are broken down into two categories - [**Authoring**](#Authoring) and [**Teleoperation**](#Teleoperation). Additionally, all logs will contain some [**global attributes**](#Global-Attributes) and hence will not be included in the documentation of each individual logging capability.
 #### Authoring
 - [create](#create)
    - createButton
