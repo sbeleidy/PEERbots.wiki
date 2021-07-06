@@ -38,8 +38,6 @@ Terminology will focus on the intent of the user and the logging types are broke
    - changeConnection
    - changePalette
    - changeVoice
-- [check](#check)
-   - checkLocalTTS
 - [end](#end)
    - endConnection
    - endLog
@@ -54,11 +52,11 @@ Terminology will focus on the intent of the user and the logging types are broke
 - [switchTo](#switchTo) 
    - switchToFace
    - switchToController
-- [talk](#talk)
-   - talkButton
-   - talkQuick
-- [uncheck](#uncheck)
-   - uncheckLocalTTS
+- [say](#say)
+   - sayButton
+   - sayQuick
+- [toggle](#toggle)
+   - toggleLocalTTS
 - [update](#update)
    - updateTTS
 ### Global Attributes
@@ -539,7 +537,7 @@ Example :
 }
 ```
 ## Teleoperation
-blink, change, check, end, initialise, move, rotate, switchTo, talk, uncheck, update.
+blink, change, check, end, initialise, move, rotate, switchTo, say, uncheck, update.
 ## blink
 ### blinkRobot
 This even occurs when the user selects the send blink button in the control.
@@ -606,18 +604,20 @@ Example :
 	"newValue": "Lekha"
 }
 ```
-## check
-### checkLocalTTS
+## toggle
+### toggleLocalTTS
 This event occurs when the user selects the local text-to-speech checkbox.
 ```json
 {
-	"logType": "checkLocalTTS"
+	"logType": "toggleLocalTTS",
+        "newValue": "The new configuration of the LocalTTS checkbox (On/Off)"
 }
 ```
 Example : 
 ```json
 {
-	"logType": "checkLocalTTS"
+	"logType": "toggleLocalTTS"
+        "newValue": "Off"
 }
 ```
 ## end
@@ -688,7 +688,7 @@ This event occurs when the use switched the Data Log on.
         "connectionType": "The network interface used.",
         "connectionData": "Details of the connection specific to the network type.",
         "currentVoice": "The voice the robot face is currently using.",
-        "localTTS": "The local text-to-speech checkbox is selected?"
+        "localTTS": "The local text-to-speech configuration"
 }
 ```
 Example : 
@@ -705,7 +705,7 @@ Example :
         "connectionType": "None",
         "connectionData": "null",
         "currentVoice": "Alex",
-        "localTTS": "yes"
+        "localTTS": "on"
 }
 ```
 ## move
@@ -714,7 +714,7 @@ This event occurs when the user changes the robots position.
 ```json
 {
 	"logType": "moveRobot",
-	"direction": [
+	"vector": [
 		"X-Axis Value",
 		"Y-Axis Value"
 	]
@@ -724,7 +724,7 @@ Example :
 ```json
 {
 	"logType": "moveRobot",
-	"direction": [
+	"vector": [
 		-1,
                  0
 	]
@@ -736,14 +736,14 @@ This event occurs when the user rotates the robot counter clockwise.
 ```json
 {
 	"logType": "rotateCounterClockwise",
-	"holdTime": "The amount of time the button was held (sec)"
+	"degrees": "The amount of degrees the robot moved from it's original position"
 }
 ```
 Example:
 ```json
 {
 	"logType": "rotateCounterClockwise",
-	"holdTime": 3
+	"degrees": 15
 }
 ```
 ### rotateClockwise
@@ -774,6 +774,7 @@ Example :
 {
 	"logType": "switchToControl"
 }
+```
 ### switchToFace
 This event occurs when the users switches from control to robot face on their device.
 ```json
@@ -787,12 +788,12 @@ Example :
 	"logType": "switchToFace"
 }
 ```
-## talk
-### talkButton
+## say
+### sayButton
 This event occurs when the user selects a button from a palette.
 ```json
 {
-	"logType": "talkButton",
+	"logType": "sayButton",
         "palette": "The name of the current palette",
 	"title": "Name of the button.",
 	"color": "The background color of the robot face.",
@@ -806,7 +807,7 @@ This event occurs when the user selects a button from a palette.
 Example : 
 ```json
 {
-	"logType": "talkButton",
+	"logType": "sayButton",
         "palette": "OldMacDonald-Yoga-PEERbot Palette",
 	"title": "Good morning everyone",
 	"color": "Light Blue",
@@ -821,7 +822,7 @@ Example :
 This event occurs when the user uses the quick speech method.
 ```json
 {
-	"logType": "talkQuick",
+	"logType": "sayQuick",
         "palette": "The name of the palette currently loaded",
 	"speech": "The text that is sent to the face to be converted to audio as output."
 }
@@ -829,23 +830,9 @@ This event occurs when the user uses the quick speech method.
 Example : 
 ```json
 {
-	"logType": "talkQuick",
+	"logType": "sayQuick",
         "palette": "OldMacDonald-Yoga-PEERbot Palette",
 	"speech": "Good morning everyone!"
-}
-```
-## uncheck
-### uncheckLocalTTS
-This event occurs when the user deselects the local text-to-speech checkbox.
-```json
-{
-	"logType": "uncheckLocalTTS"
-}
-```
-Example : 
-```json
-{
-	"logType": "uncheckLocalTTS"
 }
 ```
 ## update
