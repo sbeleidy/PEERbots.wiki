@@ -62,6 +62,7 @@ Terminology will focus on the intent of the user and the logging types are broke
 - [update](#update)
    - updateTTS
 ### Global Attributes
+Attributes assigned to all logging capabilities.
 ```json
 {
         "date": "The current date (yyyy-mm-dd)",
@@ -710,11 +711,56 @@ Example :
 ## move
 ### moveRobot
 This event occurs when the user changes the robots position.
+```json
+{
+	"logType": "moveRobot",
+	"direction": [
+		"X-Axis Value",
+		"Y-Axis Value"
+	]
+}
+```
+Example : 
+```json
+{
+	"logType": "moveRobot",
+	"direction": [
+		-1,
+                 0
+	]
+}
+```
 ## rotate
 ### rotateCounterClockwise
 This event occurs when the user rotates the robot counter clockwise.
+```json
+{
+	"logType": "rotateCounterClockwise",
+	"holdTime": "The amount of time the button was held (sec)"
+}
+```
+Example:
+```json
+{
+	"logType": "rotateCounterClockwise",
+	"holdTime": 3
+}
+```
 ### rotateClockwise
 This event occurs when the user rotates the robot clockwise.
+```json
+{
+	"logType": "rotateClockwise",
+	"holdTime": "The amount of time the button was held (sec)"
+}
+```
+Example:
+```json
+{
+	"logType": "rotateClockwise",
+	"holdTime": 2
+}
+```
 ##switchTo
 ### switchToControl
 This event occurs when the users switches from the robot face to the control on their device.
