@@ -216,7 +216,7 @@ Example :
 {
 	"logType": "exportPalette",
 	"palette": "Colors",
-         "buttons": [{
+        "buttons": [{
 		"title": "Light Blue",
 		"color": "Light Blue",
 		"emotion": "Neutral",
