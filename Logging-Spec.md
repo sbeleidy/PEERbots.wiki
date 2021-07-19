@@ -761,7 +761,7 @@ Example:
 	"holdTime": 2
 }
 ```
-##switchTo
+## switchTo
 ### switchToControl
 This event occurs when the users switches from the robot face to the control on their device.
 ```json
