@@ -796,9 +796,9 @@ This event occurs when the user selects a button from a palette.
 	"logType": "sayButton",
         "palette": "The name of the current palette",
 	"title": "Name of the button.",
+	"speech": "The text that is converted to audio as output.",
 	"color": "The background color of the robot face.",
 	"emotion": "Emotion displayed by the robot face.",
-	"speech": "The text that is converted to audio as output.",
 	"goal": "The main goal of the communication.",
 	"subgoal": "The sub-goal of the communication.",
 	"proficiency": "The proficiency type of communication."
@@ -810,9 +810,9 @@ Example :
 	"logType": "sayButton",
         "palette": "OldMacDonald-Yoga-PEERbot Palette",
 	"title": "Good morning everyone",
+	"speech": "Good morning everyone",
 	"color": "Light Blue",
 	"emotion": "Happy",
-	"speech": "Good morning everyone",
 	"goal": "Communication",
 	"subgoal": "Greetings",
 	"proficiency": "Exposure"
