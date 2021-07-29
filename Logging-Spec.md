@@ -616,7 +616,7 @@ This event occurs when the user selects the local text-to-speech checkbox.
 Example : 
 ```json
 {
-	"logType": "toggleLocalTTS"
+	"logType": "toggleLocalTTS",
         "newValue": "Off"
 }
 ```
