@@ -116,9 +116,9 @@ This event occurs when the user copies a button in a palette.
 	"logType": "copyButton",
         "palette": "The name of the current palette",
 	"title": "Name of the copied button.",
+	"speech": "The text that is converted to audio as output.",
 	"color": "The background color of the robot face.",
 	"emotion": "Emotion displayed by the robot face.",
-	"speech": "The text that is converted to audio as output.",
 	"goal": "The main goal of the communication.",
 	"subgoal": "The sub-goal of the communication.",
 	"proficiency": "The proficiency type of communication."
@@ -130,9 +130,9 @@ Example :
 	"logType": "copyButton",
         "palette": "Colors",
 	"title": "Blue",
+	"speech": "Blue",
 	"color": "Blue",
 	"emotion": "Neutral",
-	"speech": "Blue",
 	"goal": "Social",
 	"subgoal": "None",
 	"proficiency": "Demonstrating"
@@ -146,9 +146,9 @@ This event occurs when the user deletes a button from a palette.
 	"logType": "deleteButton",
         "palette": "The name of the current palette",
 	"title": "Name of the deleted button.",
+	"speech": "The text that is converted to audio as output.",
 	"color": "The background color of the robot face.",
 	"emotion": "Emotion displayed by the robot face.",
-	"speech": "The text that is converted to audio as output.",
 	"goal": "The main goal of the communication.",
 	"subgoal": "The sub-goal of the communication.",
 	"proficiency": "The proficiency type of communication."
@@ -160,9 +160,9 @@ Example :
 	"logType": "deleteButton",
         "palette": "Colors",
 	"title": "Blue",
+	"speech": "Blue",
 	"color": "Blue",
 	"emotion": "Neutral",
-	"speech": "Blue",
 	"goal": "Social",
 	"subgoal": "None",
 	"proficiency": "Demonstrating"
