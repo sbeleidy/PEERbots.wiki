@@ -306,9 +306,9 @@ This event occurs when the user modifies any attribute of a button in an existin
 {
     	"logType": "modifyButton",
         "palette" : "Name of the palette the button is in.",
+	"attributeChanged": "The attribute of the button which was changed.",
     	"previousValue": "The previous content of the modified button.",
-    	"newValue": "The updated content of the modified button.",
-    	"attributeChanged": "The attribute of the button which was changed."
+    	"newValue": "The updated content of the modified button."
 }
 ```
 Example:
@@ -316,9 +316,9 @@ Example:
 {
 	"logType": "modifyButton",
         "palette" : "Funny Robot Jokes",
+        "attributeChanged": "Goal",
 	"previousValue": "Communication",
-	"newValue": "Emotional",
-	"attributeChanged": "Goal"
+	"newValue": "Emotional"
 }
 ```
 ### modifyGazeX
