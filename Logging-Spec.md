@@ -316,7 +316,7 @@ Example:
 ```json
 {
 	"logType": "modifyButton",
-        "buttonID" : "FRJ15",
+        "buttonID" : "FRJ24",
         "palette" : "Funny Robot Jokes",
         "attributeChanged": "Goal",
 	"previousValue": "Communication",
