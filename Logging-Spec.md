@@ -305,7 +305,7 @@ This event occurs when the user modifies any attribute of a button in an existin
 ```json
 {
     	"logType": "modifyButton",
-        "buttonID" : "<bold>Button identifier<\bold>"
+        "buttonID" : "Button identifier",
         "palette" : "Name of the palette the button is in.",
 	"attributeChanged": "The attribute of the button which was changed.",
     	"previousValue": "The previous content of the modified button.",
@@ -316,7 +316,7 @@ Example:
 ```json
 {
 	"logType": "modifyButton",
-        "buttonID" : 15
+        "buttonID" : 15,
         "palette" : "Funny Robot Jokes",
         "attributeChanged": "Goal",
 	"previousValue": "Communication",
