@@ -307,6 +307,7 @@ This event occurs when the user modifies any attribute of a button in an existin
     	"logType": "modifyButton",
         "buttonID" : "Button identifier",
         "palette" : "Name of the palette the button is in.",
+        "title": "Name of the modified button.",
 	"attributeChanged": "The attribute of the button which was changed.",
     	"previousValue": "The previous content of the modified button.",
     	"newValue": "The updated content of the modified button."
@@ -318,6 +319,7 @@ Example:
 	"logType": "modifyButton",
         "buttonID" : "FRJ24",
         "palette" : "Funny Robot Jokes",
+        "title": "He was looking for Pluto!",
         "attributeChanged": "Goal",
 	"previousValue": "Communication",
 	"newValue": "Emotional"
